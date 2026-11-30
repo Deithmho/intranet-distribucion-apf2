@@ -1,0 +1,6 @@
+Prueba de restauración local en una base temporal, 30/11/2026.
+Recuentos coincidentes en origen y copia restaurada.
+productos 1
+existencias 2
+movimientos 2
+flyway_schema_history 3

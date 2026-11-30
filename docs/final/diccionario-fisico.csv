@@ -1,0 +1,69 @@
+tabla,campo,tipo,longitud,admite_nulo,claves
+almacenes,id,bigint,,NO,PRIMARY KEY
+almacenes,codigo,character varying,30,NO,UNIQUE
+almacenes,nombre,character varying,120,NO,
+almacenes,sede_id,bigint,,NO,FOREIGN KEY
+almacenes,activo,boolean,,NO,
+categorias,id,bigint,,NO,PRIMARY KEY
+categorias,nombre,character varying,100,NO,UNIQUE
+categorias,descripcion,character varying,250,YES,
+existencias,id,bigint,,NO,PRIMARY KEY
+existencias,producto_id,bigint,,NO,FOREIGN KEY / UNIQUE
+existencias,almacen_id,bigint,,NO,FOREIGN KEY / UNIQUE
+existencias,cantidad,integer,,NO,
+existencias,version,bigint,,YES,
+flyway_schema_history,installed_rank,integer,,NO,PRIMARY KEY
+flyway_schema_history,version,character varying,50,YES,
+flyway_schema_history,description,character varying,200,NO,
+flyway_schema_history,type,character varying,20,NO,
+flyway_schema_history,script,character varying,1000,NO,
+flyway_schema_history,checksum,integer,,YES,
+flyway_schema_history,installed_by,character varying,100,NO,
+flyway_schema_history,installed_on,timestamp without time zone,,NO,
+flyway_schema_history,execution_time,integer,,NO,
+flyway_schema_history,success,boolean,,NO,
+movimientos,id,bigint,,NO,PRIMARY KEY
+movimientos,producto_id,bigint,,NO,FOREIGN KEY
+movimientos,origen_id,bigint,,YES,FOREIGN KEY
+movimientos,destino_id,bigint,,NO,FOREIGN KEY
+movimientos,cantidad,integer,,NO,
+movimientos,tipo,character varying,20,NO,
+movimientos,motivo,character varying,200,NO,
+movimientos,responsable,character varying,150,NO,
+movimientos,fecha,timestamp without time zone,,NO,
+permisos,id,bigint,,NO,PRIMARY KEY
+permisos,nombre,character varying,100,NO,UNIQUE
+permisos,descripcion,character varying,255,YES,
+permisos,modulo,character varying,50,NO,
+productos,id,bigint,,NO,PRIMARY KEY
+productos,codigo,character varying,30,NO,UNIQUE
+productos,nombre,character varying,120,NO,
+productos,unidad_medida,character varying,30,NO,
+productos,stock_minimo,integer,,NO,
+productos,categoria_id,bigint,,NO,FOREIGN KEY
+productos,activo,boolean,,NO,
+refresh_tokens,id,bigint,,NO,PRIMARY KEY
+refresh_tokens,token_hash,character varying,64,NO,UNIQUE
+refresh_tokens,usuario_id,bigint,,NO,FOREIGN KEY
+refresh_tokens,familia,uuid,,NO,
+refresh_tokens,expires_at,timestamp with time zone,,NO,
+refresh_tokens,revocado,boolean,,NO,
+roles,id,bigint,,NO,PRIMARY KEY
+roles,nombre,character varying,50,NO,UNIQUE
+roles,descripcion,character varying,255,YES,
+roles_permisos,rol_id,bigint,,NO,FOREIGN KEY / PRIMARY KEY
+roles_permisos,permiso_id,bigint,,NO,FOREIGN KEY / PRIMARY KEY
+sedes,id,bigint,,NO,PRIMARY KEY
+sedes,codigo,character varying,30,NO,UNIQUE
+sedes,nombre,character varying,120,NO,
+sedes,direccion,character varying,250,NO,
+usuarios,id,bigint,,NO,PRIMARY KEY
+usuarios,nombre,character varying,100,NO,
+usuarios,apellido,character varying,100,NO,
+usuarios,email,character varying,150,NO,UNIQUE
+usuarios,password,character varying,255,NO,
+usuarios,es_activo,boolean,,YES,
+usuarios,es_bloqueado,boolean,,YES,
+usuarios,intentos_fallidos,integer,,YES,
+usuarios,rol_id,bigint,,YES,FOREIGN KEY
+usuarios,fecha_creacion,timestamp without time zone,,YES,

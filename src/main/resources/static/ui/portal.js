@@ -189,7 +189,7 @@ async function edit(title,fields,row,onSave){
       if(field.pattern)control.pattern=field.pattern;
       if(field.type==="password")control.autocomplete="new-password";
     }
-    control.name=field.key;control.required=!field.optional&&!field.multiple&&field.type!=="checkbox";
+    control.setAttribute("aria-label",field.label);control.name=field.key;control.required=!field.optional&&!field.multiple&&field.type!=="checkbox";
     label.append(control);holder.append(label);
   }
   saveAction=async()=>{

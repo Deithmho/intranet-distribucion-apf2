@@ -1,0 +1,150 @@
+{
+  "commit": "baac635b222d3b68d723485c47e01ed3f6e7deb7",
+  "url": "https://github.com/Deithmho/intranet-distribucion-apf2/actions/runs/46507833555",
+  "casos": [
+    {
+      "clase": "IntranetDistribucionBackApplicationTests",
+      "caso": "duplicateAndInvalidInputs",
+      "segundos": "0.615",
+      "estado": "aprobado"
+    },
+    {
+      "clase": "IntranetDistribucionBackApplicationTests",
+      "caso": "logoutRevokesRefreshFamily",
+      "segundos": "0.156",
+      "estado": "aprobado"
+    },
+    {
+      "clase": "IntranetDistribucionBackApplicationTests",
+      "caso": "expiredRefreshIsRejected",
+      "segundos": "0.137",
+      "estado": "aprobado"
+    },
+    {
+      "clase": "IntranetDistribucionBackApplicationTests",
+      "caso": "refreshRotatesAndReplayRevokesDescendant",
+      "segundos": "0.187",
+      "estado": "aprobado"
+    },
+    {
+      "clase": "IntranetDistribucionBackApplicationTests",
+      "caso": "inactiveUserCannotReuseIssuedToken",
+      "segundos": "0.206",
+      "estado": "aprobado"
+    },
+    {
+      "clase": "IntranetDistribucionBackApplicationTests",
+      "caso": "softDeletePreservesRowsStockAndHistoricalApi",
+      "segundos": "0.176",
+      "estado": "aprobado"
+    },
+    {
+      "clase": "IntranetDistribucionBackApplicationTests",
+      "caso": "productJpqlAndDeleteRules",
+      "segundos": "0.117",
+      "estado": "aprobado"
+    },
+    {
+      "clase": "IntranetDistribucionBackApplicationTests",
+      "caso": "userAndRoleCrudRejectInvalidPermissions",
+      "segundos": "0.199",
+      "estado": "aprobado"
+    },
+    {
+      "clase": "IntranetDistribucionBackApplicationTests",
+      "caso": "concurrentRefreshHasOneWinnerAndDetectsReplay",
+      "segundos": "0.129",
+      "estado": "aprobado"
+    },
+    {
+      "clase": "IntranetDistribucionBackApplicationTests",
+      "caso": "failedLoginCounterPersistsAndLocksAtFive",
+      "segundos": "0.377",
+      "estado": "aprobado"
+    },
+    {
+      "clase": "IntranetDistribucionBackApplicationTests",
+      "caso": "malformedExpiredAndInvalidSignatureAre401",
+      "segundos": "0.064",
+      "estado": "aprobado"
+    },
+    {
+      "clase": "IntranetDistribucionBackApplicationTests",
+      "caso": "categoryCrud",
+      "segundos": "0.079",
+      "estado": "aprobado"
+    },
+    {
+      "clase": "IntranetDistribucionBackApplicationTests",
+      "caso": "auditorReadOnlyAndPasswordsNotExposed",
+      "segundos": "0.192",
+      "estado": "aprobado"
+    },
+    {
+      "clase": "IntranetDistribucionBackApplicationTests",
+      "caso": "warehouseIntegrityAndCrud",
+      "segundos": "0.094",
+      "estado": "aprobado"
+    },
+    {
+      "clase": "IntranetDistribucionBackApplicationTests",
+      "caso": "insufficientStockDoesNotChangeDatabase",
+      "segundos": "0.09",
+      "estado": "aprobado"
+    },
+    {
+      "clase": "IntranetDistribucionBackApplicationTests",
+      "caso": "concurrentTransfersCannotOverdrawStock",
+      "segundos": "0.094",
+      "estado": "aprobado"
+    },
+    {
+      "clase": "IntranetDistribucionBackApplicationTests",
+      "caso": "flywayAppliedVersionedMigrationsAndIsRepeatable",
+      "segundos": "0.09",
+      "estado": "aprobado"
+    },
+    {
+      "clase": "IntranetDistribucionBackApplicationTests",
+      "caso": "transferConservesStockAndRegistersAudit",
+      "segundos": "0.104",
+      "estado": "aprobado"
+    },
+    {
+      "clase": "IntranetDistribucionBackApplicationTests",
+      "caso": "rollbackReversesAnAlreadyFlushedStockUpdate",
+      "segundos": "0.086",
+      "estado": "aprobado"
+    },
+    {
+      "clase": "IntranetDistribucionBackApplicationTests",
+      "caso": "swaggerDefinesGlobalBearerAndAnonymousLogin",
+      "segundos": "0.28",
+      "estado": "aprobado"
+    },
+    {
+      "clase": "IntranetDistribucionBackApplicationTests",
+      "caso": "missingTokenAndPublicStatus",
+      "segundos": "0.071",
+      "estado": "aprobado"
+    },
+    {
+      "clase": "IntranetDistribucionBackApplicationTests",
+      "caso": "inactiveAccountCannotRefresh",
+      "segundos": "0.175",
+      "estado": "aprobado"
+    },
+    {
+      "clase": "ReporteInventarioTest",
+      "caso": "conservaTextoYTiposNumericos",
+      "segundos": "0.56",
+      "estado": "aprobado"
+    },
+    {
+      "clase": "ReporteInventarioTest",
+      "caso": "conservaEncabezadoSinFilas",
+      "segundos": "0.022",
+      "estado": "aprobado"
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "ambiente": "Local académico",
+  "fecha": "2026-11-30",
+  "recorrido": [
+    "Inicio de sesión administrativo",
+    "Alta de almacén AL-01",
+    "Alta de almacén AL-02",
+    "Alta de categoría",
+    "Alta de producto",
+    "Edición de producto mediante PUT",
+    "Entrada 24 y traslado 4 confirmados en historial y saldos 20 + 4",
+    "Filtro de reposición",
+    "Informe JSF y descarga del libro de existencias",
+    "Auditor consulta sin botones de escritura",
+    "Acceso y consulta móvil a 390 px"
+  ],
+  "saldos": {
+    "Recepción Ate": 20,
+    "Despacho Sur": 4
+  },
+  "informeAnonimo": 401,
+  "escrituraAuditor": 403,
+  "erroresJavaScript": []
+}
