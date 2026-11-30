@@ -1,0 +1,11 @@
+Proyecto final de Desarrollo Web Integrado
+Mathias Sebastian Herrera Gutierrez — U23263869 — Sección 60618
+
+Código fuente y materiales de la entrega
+https://github.com/Deithmho/intranet-distribucion-apf2/tree/final/desarrollo-web-integrado
+
+Rama de evaluación
+final/desarrollo-web-integrado
+
+Ejecución de referencia con 22 pruebas de integración y 2 pruebas unitarias
+https://github.com/Deithmho/intranet-distribucion-apf2/actions/runs/46507833555

@@ -2,6 +2,7 @@
 """Despliegue académico aislado con Java 21 y PostgreSQL 17 (macOS/Linux)."""
 from pathlib import Path
 import os,sys,subprocess,secrets,base64,shutil,time,urllib.request,signal
+os.umask(0o077)
 R=Path(__file__).resolve().parents[1];W=R/'.runtime';W.mkdir(mode=0o700,exist_ok=True)
 pg=Path(os.environ.get('PG_BIN','/opt/homebrew/opt/postgresql@17/bin'))
 if not (pg/'pg_ctl').exists():
@@ -12,7 +13,12 @@ if '--stop' in sys.argv:
  pidfile=W/'api.pid'
  if pidfile.exists():
   pid=int(pidfile.read_text());cmd=subprocess.run(['ps','-p',str(pid),'-o','command='],capture_output=True,text=True).stdout
-  if str(R/'target') in cmd:os.kill(pid,signal.SIGTERM)
+  if str(R/'target') in cmd:
+   os.kill(pid,signal.SIGTERM)
+   for _ in range(100):
+    try:os.kill(pid,0)
+    except ProcessLookupError:break
+    time.sleep(0.1)
   pidfile.unlink(missing_ok=True)
  subprocess.run([str(pg/'pg_ctl'),'-D',str(W/'postgres'),'stop','-m','fast'])
  sys.exit(0)
@@ -38,9 +44,9 @@ subprocess.run([str(R/'mvnw'),'-B','-ntp','-DskipTests','package'],cwd=R,check=T
 jars=list((R/'target').glob('intranet-distribucion-1.0.0.war'));assert len(jars)==1
 with (W/'api.log').open('ab') as log:p=subprocess.Popen(['java','-Xms128m','-Xmx512m','-jar',str(jars[0])],cwd=R,env=env,stdout=log,stderr=log,start_new_session=True)
 (W/'api.pid').write_text(str(p.pid))
-for _ in range(60):
+for _ in range(150):
  try:
   urllib.request.urlopen('http://127.0.0.1:8084/api/v1/public/estado',timeout=1)
   print('Portal: http://127.0.0.1:8084/portal.xhtml | API: http://127.0.0.1:8084 | Swagger: http://127.0.0.1:8084/swagger-ui/index.html');sys.exit(0)
  except OSError:time.sleep(1)
-sys.exit('Revisa .runtime/api.log: el arranque no completó en 60 s.')
+sys.exit('Revisa .runtime/api.log: el arranque no completó en 150 s.')

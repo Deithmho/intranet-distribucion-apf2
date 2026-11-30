@@ -1,0 +1,14 @@
+{
+  "fecha": "2026-11-30",
+  "entorno": "local",
+  "saldos_tras_reinicio": {
+    "Recepción Ate": 20,
+    "Despacho Sur": 4
+  },
+  "movimientos": 2,
+  "xlsx_coincide": true,
+  "consulta_usuarios_almacenero": 403,
+  "traslado_21_con_saldo_20": 409,
+  "saldos_e_historial_conservados": true,
+  "logout": 204
+}
