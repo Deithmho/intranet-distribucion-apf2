@@ -1,6 +1,6 @@
 # Entrega final de Desarrollo Web Integrado
 
-La versión 1.0.0 desarrolla el circuito de inventario del caso académico Backus. El informe, el manual y la presentación se encuentran en entrega/. El guion incluye ocho tramos que suman ocho minutos.
+La versión 1.0.0 desarrolla el circuito de inventario del caso académico Backus. El informe, el manual y la presentación se encuentran en entrega/. La presentación incluye doce diapositivas con un guion completo en las notas del orador. La lectura está prevista para aproximadamente ocho minutos, incluidas pausas breves. El mismo texto está disponible en guion-sustentacion.md.
 
 ## Flujos comprobados
 
