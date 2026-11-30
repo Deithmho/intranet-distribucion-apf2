@@ -51,3 +51,6 @@ postman/*local*.json
 
 __pycache__/
 *.pyc
+
+target/
+.DS_Store

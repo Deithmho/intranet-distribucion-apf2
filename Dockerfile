@@ -1,14 +1,13 @@
 FROM eclipse-temurin:21-jdk-jammy AS build
 WORKDIR /src
-COPY gradlew settings.gradle build.gradle ./
-COPY gradle gradle
+COPY mvnw pom.xml ./
+COPY .mvn .mvn
 COPY src src
-RUN chmod +x gradlew && ./gradlew bootJar --no-daemon
+RUN chmod +x mvnw && ./mvnw -B -ntp -DskipTests package
 FROM eclipse-temurin:21-jre-jammy
 RUN useradd --system --uid 10001 intranet
 WORKDIR /app
-COPY --from=build /src/build/libs/*.jar app.jar
+COPY --from=build /src/target/intranet-distribucion-1.0.0.war app.war
 USER 10001
-ENV JAVA_TOOL_OPTIONS="-XX:MaxRAMPercentage=70"
 EXPOSE 8080
-ENTRYPOINT ["java","-jar","/app/app.jar"]
+ENTRYPOINT ["java","-jar","/app/app.war"]

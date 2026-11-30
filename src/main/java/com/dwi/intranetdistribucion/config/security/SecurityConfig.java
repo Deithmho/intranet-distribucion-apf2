@@ -33,6 +33,9 @@ public class SecurityConfig {
             .sessionManagement(s -> s.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
             .authorizeHttpRequests(a -> a
                 .requestMatchers(HttpMethod.POST, "/api/v1/auth/login", "/api/v1/auth/refresh", "/api/v1/auth/logout").permitAll()
+                .dispatcherTypeMatchers(jakarta.servlet.DispatcherType.FORWARD).permitAll()
+                .requestMatchers(HttpMethod.GET, "/", "/portal.xhtml", "/ayuda", "/ui/**", "/webjars/**", "/jakarta.faces.resource/**").permitAll()
+                .requestMatchers(HttpMethod.GET, "/informe.xhtml").hasAuthority("INVENTARIO_VER")
                 .requestMatchers(HttpMethod.GET, "/api/v1/public/estado").permitAll()
                 .requestMatchers(HttpMethod.GET, "/v3/api-docs/**", "/swagger-ui/**", "/swagger-ui.html").permitAll()
                 .anyRequest().authenticated())

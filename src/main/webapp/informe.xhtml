@@ -1,0 +1,12 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:h="jakarta.faces.html" xmlns:f="jakarta.faces.core" lang="es">
+<h:head><title>Informe de existencias</title><meta charset="UTF-8"/><link rel="stylesheet" href="/ui/intranet.css"/></h:head>
+<h:body styleClass="reporte"><main><p class="eyebrow">DISTRIBUCIÓN / INVENTARIO</p><h1>Informe de existencias</h1><p>Saldo actual por producto y almacén. Reponer cuando el saldo sea menor o igual al mínimo.</p>
+<h:dataTable value="#{stockBean.filas}" var="r" styleClass="grid">
+<h:column><f:facet name="header">Código</f:facet>#{r.codigo()}</h:column>
+<h:column><f:facet name="header">Producto</f:facet>#{r.producto()}</h:column>
+<h:column><f:facet name="header">Almacén</f:facet>#{r.almacen()}</h:column>
+<h:column><f:facet name="header">Saldo</f:facet>#{r.cantidad()}</h:column>
+<h:column><f:facet name="header">Mínimo</f:facet>#{r.stockMinimo()}</h:column>
+<h:column><f:facet name="header">Estado</f:facet>#{r.critico() ? 'Reponer' : 'Disponible'}</h:column>
+</h:dataTable></main></h:body></html>

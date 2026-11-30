@@ -1,0 +1,11 @@
+<!DOCTYPE html>
+<html lang="es" xmlns="http://www.w3.org/1999/xhtml" xmlns:h="jakarta.faces.html" xmlns:b="http://bootsfaces.net/ui">
+<h:head><title>Distribución | Inventario</title><meta name="viewport" content="width=device-width, initial-scale=1"/><meta charset="UTF-8"/></h:head>
+<h:body><link rel="stylesheet" href="/ui/intranet.css"/>
+<div id="access"><div class="loginSide"><div class="brand">D / I</div><div><p class="eyebrow">OPERACIONES DE ALMACÉN</p><h1>Inventario de<br/>distribución</h1><p>Control de existencias y traslados entre almacenes.</p></div><small>Proyecto académico · Caso Backus</small></div>
+<section class="loginForm"><h2>Ingresar a la intranet</h2><form id="login"><label>Correo<input type="email" name="email" autocomplete="username" required="required"/></label><label>Contraseña<input type="password" name="password" autocomplete="current-password" required="required"/></label><button>Iniciar sesión</button></form><p role="alert" id="loginError"></p><a href="/ayuda" target="_blank" rel="noopener">Ayuda de inventario</a></section></div>
+<div id="workspace" hidden="hidden"><aside><div class="brand">D / I</div><strong>Distribución</strong><nav id="nav" aria-label="Módulos"></nav><button id="logout" class="ghost">Cerrar sesión</button></aside><main><header><span class="eyebrow">INTRANET DE DISTRIBUCIÓN</span><span id="identity"></span></header><h1 id="title"></h1><p id="intro"></p><div id="notice" role="status"></div><div id="surface"></div></main></div>
+<dialog id="editor"><form id="editForm"><h2 id="editTitle"></h2><div id="fields"></div><p id="editError" role="alert"></p><div class="actions"><button type="button" id="cancel" class="secondary">Cancelar</button><button id="save">Guardar</button></div></form></dialog>
+<b:container styleClass="libraryFoot"><a href="/ayuda" target="_blank" rel="noopener">Guía de operaciones</a></b:container>
+<script src="/webjars/jquery/3.7.1/jquery.min.js"></script><script type="module" src="/ui/portal.js"></script>
+</h:body></html>

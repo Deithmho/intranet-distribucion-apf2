@@ -1,9 +1,9 @@
-name: Validación APF3
+name: Validación del proyecto final
 on: [push, pull_request, workflow_dispatch]
 permissions:
   contents: read
 jobs:
-  pruebas:
+  verificar:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -11,10 +11,11 @@ jobs:
         with:
           distribution: temurin
           java-version: '21'
-      - uses: gradle/actions/setup-gradle@v4
-      - run: chmod +x gradlew && ./gradlew clean test bootJar --no-daemon
+          cache: maven
+      - run: ./mvnw -B -ntp verify
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: resultados-pruebas-apf3
-          path: build/reports/tests/test/
+          name: pruebas-final
+          path: target/surefire-reports/
+
