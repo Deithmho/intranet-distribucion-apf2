@@ -18,9 +18,12 @@ La versión 1.0.0 desarrolla el circuito de inventario del caso académico Backu
 | evidencias/tdd-exportacion.md | Reproducción del contrato del libro Excel. |
 | evidencias/restauracion.txt | Recuentos tras restaurar una copia privada en una base temporal. |
 | evidencias/Existencias-demostracion.xlsx | Reporte exportado desde la interfaz. |
+| evidencias/diseno/ | Capturas de acceso, ayuda, existencias, operaciones, movimientos, los cuatro catálogos, usuarios, roles, reportes y vista móvil. |
 | figuras/ | BPMN, Gantt, prototipo, arquitectura, clases, actores y modelos de datos. |
 | diccionario-fisico.csv | Columnas del esquema instalado, tipos, longitudes, nulabilidad y claves. |
 | javadoc/index.html | Referencia Java de los componentes de vista, reporte, inventario y acceso a saldos. |
+
+El informe documenta el diseño de todas las secciones implementadas en las páginas 12 a 20. El alcance de esta versión es inventario y administración de accesos; los módulos comerciales y de transporte de la propuesta inicial se mantienen fuera de esta implementación.
 
 El software se instala siguiendo el README de la raíz. Los documentos históricos de otras ramas conservan sus propios procedimientos y puertos.
 
